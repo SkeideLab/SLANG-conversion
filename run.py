@@ -16,6 +16,8 @@ script_dir = code_dir / 'scripts'
 
 bids_dir = code_dir.parent
 bids_ds = Dataset(bids_dir)
+if not bids_ds.is_installed():
+    bids_ds.create(force=True)
 
 deriv_ds = create_sub_ds(bids_ds, sub_ds_name='derivatives')
 

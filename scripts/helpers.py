@@ -110,7 +110,7 @@ def download_datashare(datashare_dir, bids_ds):
             # Download if it doesn't exist
             local_file = session_dir / file.name
             exclude_file = exclude_dir / file.name
-            if not local_file.exists() and not exclude_file.exists():
+            if not exclude_file.exists():
 
                 # Download zip file
                 print(f'Downloading {file.path} to {session_dir}')

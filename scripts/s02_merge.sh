@@ -10,7 +10,7 @@ merge_job_ids=("$@")
 
 # Activate conda environment
 module load anaconda/3/2023.03
-conda activate SLANG
+conda activate SLANG_c
 
 # Go into the Dataset directory
 cd "$bids_dir"

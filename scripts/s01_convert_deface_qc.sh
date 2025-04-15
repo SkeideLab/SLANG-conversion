@@ -16,7 +16,7 @@ module load apptainer
 
 # Activate conda environment
 module load anaconda/3/2023.03
-conda activate SLANG
+conda activate SLANG_c
 
 # Create temporary location
 tmp_dir="/ptmp/$USER/tmp"
@@ -60,11 +60,12 @@ datalad run \
 tar -cf $tar_file $dicom_dir/* && \
 rm -rf $dicom_dir/"
 
+chmod -R +wrx $job_dir
 # Convert DICOMs to BIDS
-heuristic_file="code/scripts/heuristic.py"
+heuristic_file="SLANG/scripts/heuristic.py"
 sub_ses_dir="sub-$participant/ses-$session/"
 datalad containers-run \
-  --container-name "nipy-heudiconv" \
+  --container-name "heudiconv" \
   --input "$tar_file" \
   --input "$heuristic_file" \
   --output "$sub_ses_dir" \
@@ -78,7 +79,7 @@ datalad containers-run \
 --bids \
 --overwrite \
 --minmeta \
---dcmconfig code/dcmconfig.json"
+--dcmconfig SLANG/dcmconfig.json"
 
 # Clean up tar file
 git rm -rf "$tar_file"
@@ -94,7 +95,7 @@ mv "$tmp_ses_dir" "$sub_ses_dir"
 
 # Defacing
 datalad containers-run \
-  --container-name "bids-bidsonym" \
+  --container-name "bidsonym" \
   --input "$sub_ses_dir" \
   --output "$sub_ses_dir" \
   --message "Deface anatomical image" \
@@ -118,7 +119,7 @@ flock --verbose "$lockfile" git push outputstore
 # Participant level quality control
 mriqc_dir="derivatives/mriqc/"
 datalad containers-run \
-  --container-name "bids-mriqc" \
+  --container-name "mriqc" \
   --input "$sub_ses_dir" \
   --output "$mriqc_dir" \
   --message "Create participant level quality reports" \

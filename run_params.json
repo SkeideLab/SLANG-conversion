@@ -1,5 +1,5 @@
 {
-  "datashare_dir": "/SLANG/data/transfer",
+  "datashare_dir": "/SLANG/raw_cross_sectional/main",
   "t1w_heuristic": {
     "series_description": "3D Ax T1 MPRAGE_0.7X0.7X0.7"
   },
