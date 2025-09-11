@@ -14,7 +14,9 @@ code_dir = Path(__file__).parent.resolve()
 log_dir = code_dir / 'logs'
 script_dir = code_dir / 'scripts'
 
+
 bids_dir = code_dir.parent
+bids_dir = Path('viper/ptmp/kazma/DATA-SLANG')
 bids_ds = Dataset(bids_dir)
 
 deriv_ds = create_sub_ds(bids_ds, sub_ds_name='derivatives')
